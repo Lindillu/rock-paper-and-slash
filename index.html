@@ -3,23 +3,28 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#091012">
+    <meta name="theme-color" content="#151122">
     <link rel="icon" type="image/png" href="index.png">
-    <title>裂拳之路 · Fist & Fable</title>
+    <title>石头剑刀布 · Rock, Slap & Slash</title>
     
     <style>
-        :root { color-scheme: dark; background: #091012; color: #fff0d4; }
+        :root { color-scheme: dark; background: #151122; color: #fff0d4; }
         body { margin: 0; overflow: hidden; }
         #canvas { display: block; outline: none; touch-action: none; }
         #boot { position: fixed; inset: 0; display: grid; place-content: center; padding: 1.5rem; text-align: center; font: 1rem system-ui, sans-serif; }
-        #status { margin: 0 0 1rem; }
-        #progress { width: min(15rem, 75vw); margin: auto; accent-color: #eec77e; }
+        #seal { width: 112px; image-rendering: pixelated; margin: 0 auto 1rem; }
+        #status { margin: 0 0 1rem; color: #ffda8d; font-weight: 700; }
+        #progress { appearance: none; width: min(17rem, 75vw); height: 18px; margin: auto; accent-color: #82e3ff; background: #352438; border: 3px solid #bd7948; box-shadow: 0 -2px #ffda8d, 0 4px #090914; }
+        #progress::-webkit-progress-bar { background: #352438; }
+        #progress::-webkit-progress-value { background: linear-gradient(#96eaff 0 20%, #256792 20% 55%, #133856 55%); }
+        #progress::-moz-progress-bar { background: #256792; }
     </style>
 </head>
 <body>
-    <canvas id="canvas" tabindex="0" aria-label="裂拳之路游戏画面">浏览器需要支持 HTML5 Canvas。</canvas>
+    <canvas id="canvas" tabindex="0" aria-label="石头剑刀布游戏画面">浏览器需要支持 HTML5 Canvas。</canvas>
     <div id="boot" role="status">
-        <p id="status">正在加载《裂拳之路》</p>
+        <img id="seal" alt="" src="index.png">
+        <p id="status">正在加载《石头剑刀布》</p>
         <progress id="progress" aria-label="游戏加载进度"></progress>
     </div>
     <script src="index.js"></script>
@@ -37,7 +42,7 @@
                     console.error(missing);
                     throw new Error("当前浏览器无法运行游戏。请使用启用了硬件加速的 Chrome 或 Edge。");
                 }
-                const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3683376,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
+                const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":20083108,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
                 await engine.startGame({
                     onProgress(current, total) {
                         if (total > 0) {
