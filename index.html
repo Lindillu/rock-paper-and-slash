@@ -5,19 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#151122">
     <link rel="icon" type="image/png" href="index.png">
-    <title>石头剑刀布 · Rock,Paper & Slash</title>
-    <meta property="og:title" content="Rock,Paper &amp; Slash · 石头剑刀布">
+    <title>石头剑刀布 · Rock, Slap & Slash</title>
+    <meta property="og:title" content="Rock, Slap &amp; Slash · 石头剑刀布">
     <meta name="description" content="用石头、剪刀、布迎战国王，收集强化和宝物。横屏即可游玩。">
     
     <style>
         :root { color-scheme: dark; background: #151122; color: #fff0d4; }
         html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; }
-        #canvas { display: block; outline: none; touch-action: none; }
+        #canvas { display: block; image-rendering: pixelated; outline: none; touch-action: none; }
         .touch { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
         .touch #stage { position: fixed; inset: env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px); }
         .touch #canvas { width: 100% !important; height: 100% !important; }
         #rotate { display: none; }
         .touch.portrait #rotate { position: fixed; inset: 0; display: grid; justify-items: center; align-content: center; gap: 16px; background: radial-gradient(ellipse at center,#35263b,#171324 66%); font-family: system-ui,sans-serif; }
+        html:not(:lang(zh)) #rotate, html:not(:lang(zh)) #boot { text-align:center; padding-inline:16px; }
+        html:not(:lang(zh)) #rotate strong, html:not(:lang(zh)) #boot h1 { letter-spacing:0; }
         #rotate img { width: 96px; image-rendering: pixelated; }
         #rotate strong { font-size: 23px; letter-spacing: 3px; color: #ffdc8c; }
         #rotate p { margin: 0; color: #e6cbb1; font-size: 15px; }
@@ -51,7 +53,7 @@
     <div id="boot" role="status">
         <img id="seal" alt="" src="index.png">
         <h1>石头剑刀布</h1>
-        <small>Rock,Paper &amp; Slash</small>
+        <small>Rock, Slap &amp; Slash</small>
         <progress id="progress" aria-label="游戏加载进度"></progress>
         <p id="status">准备启程……</p>
         <button id="retry" hidden type="button">重新加载</button>
@@ -64,11 +66,61 @@
         <p id="hint">若画面未旋转，请关闭竖屏锁定</p>
         <button type="button" hidden id="expand">全屏横向游玩</button>
     </section>
+    <script>
+        const bootStrings = {
+            title: ["石头剑刀布","Rock, Slap & Slash","グー・チョキ・スラッシュ","가위바위 슬래시"],
+            desc: ["用石头、剪刀、布迎战国王，收集强化和宝物。横屏即可游玩。","Defy the king in rock-paper-scissors. Collect cards and relics. Play in landscape.","じゃんけんで王に挑み、強化札と秘宝を集めよう。横画面でプレイ。","가위바위보로 왕에게 맞서고 강화와 유물을 모으세요. 가로 화면에서 플레이하세요."],
+            canvas: ["石头剑刀布游戏画面","Rock, Slap & Slash game","ゲーム画面","게임 화면"],
+            unsupported: ["浏览器需要支持 HTML5 Canvas。","Your browser needs HTML5 Canvas support.","HTML5 Canvas 対応ブラウザーが必要です。","HTML5 Canvas를 지원하는 브라우저가 필요합니다."],
+            progress: ["游戏加载进度","Loading progress","読み込み状況","로딩 진행률"],
+            start: ["准备启程……","Preparing to depart…","旅の支度中…","출발 준비 중…"],
+            retry: ["重新加载","Reload","再読み込み","다시 불러오기"],
+            rotate: ["请将手机横过来游玩","Turn your phone sideways to play.","スマートフォンを横向きにしてください","휴대폰을 가로로 돌려 주세요"],
+            hint: ["若画面未旋转，请关闭竖屏锁定","If the screen stays upright, turn off rotation lock.","画面が回転しない場合は、縦向きロックを解除してください","화면이 그대로라면 세로 방향 고정을 해제해 주세요"],
+            expand: ["全屏横向游玩","Play in fullscreen","横向きで全画面表示","가로 전체 화면으로 플레이"],
+            manual: ["请关闭竖屏锁定后手动旋转手机","Unlock rotation and turn your phone sideways.","縦向きロックを解除し、端末を横向きにしてください","세로 고정을 해제하고 휴대폰을 돌려 주세요"],
+            lost: ["画面连接已中断，请重新加载并从最近的存档继续。","Display connection lost. Reload to resume from your last save.","描画が中断されました。再読み込みで直前のセーブから再開できます。","화면 연결이 끊겼습니다. 다시 불러와 마지막 저장 지점에서 이어 가세요."],
+            file: ["请用 Play-Web.cmd 启动，或通过网站地址访问。","Run Play-Web.cmd or open the game via its web address.","Play-Web.cmd で起動するか、ウェブサイトから開いてください。","Play-Web.cmd를 실행하거나 웹 주소로 접속하세요."],
+            engine: ["启动文件加载失败，请检查网络后重试。","Couldn’t load the game engine. Check your connection and retry.","起動ファイルを読み込めません。接続を確認してやり直してください。","시작 파일을 불러오지 못했습니다. 연결을 확인하고 다시 시도하세요."],
+            features: ["当前浏览器无法运行游戏。请使用启用了硬件加速的 Chrome 或 Edge。","This browser can’t run the game. Try Chrome or Edge with hardware acceleration on.","このブラウザーでは動作しません。ハードウェア アクセラレーションを有効にした Chrome か Edge をお試しください。","이 브라우저에서는 실행할 수 없습니다. 하드웨어 가속을 켠 Chrome 또는 Edge를 사용하세요."],
+            gate: ["正在进入王城……","Entering the capital…","王都に入ります…","왕도에 입장 중…"],
+            loading: ["加载旅途与战斗资源　","Loading the realm… ","冒険の準備中　","여정과 전투 불러오는 중　"],
+            error: ["游戏资源未能加载，请检查网络后重试。","Couldn’t load game files. Check your connection and retry.","ゲームデータを読み込めません。接続を確認してやり直してください。","게임 파일을 불러오지 못했습니다. 연결을 확인하고 다시 시도하세요."]
+        };
+        const codes = ["zh","en","ja","ko"];
+        const bootText = key => bootStrings[key][codes.indexOf(window.rssLanguage)];
+        function applyLanguage(code) {
+            window.rssLanguage = code;
+            document.documentElement.lang = code === "zh" ? "zh-CN" : code;
+            document.title = bootText("title") + (code === "en" ? "" : " · Rock, Slap & Slash");
+            document.querySelector('meta[name="description"]').content = bootText("desc");
+            for (const [selector,key] of Object.entries({"#boot h1":"title","#rotate strong":"title","#rotate p":"rotate","#hint":"hint","#expand":"expand","#status":"start","#retry":"retry","#canvas":"unsupported"})) {
+                const node = document.querySelector(selector);
+                if (node) node.textContent = bootText(key);
+            }
+            for (const key of ["progress","canvas"]) document.getElementById(key)?.setAttribute("aria-label",bootText(key));
+            const subtitle = document.querySelector("#boot small");
+            if (subtitle) subtitle.hidden = code === "en";
+        }
+        const langURL = new URL(location.href);
+        let saved;
+        try { saved = localStorage.getItem("rss.language"); } catch {}
+        applyLanguage([langURL.searchParams.get("lang"),saved,navigator.language.slice(0,2),"en"].find(c=>codes.includes(c)));
+        window.rssChooseLanguage = code => {
+            if (!codes.includes(code)) return;
+            applyLanguage(code);
+            try { localStorage.setItem("rss.language",code); } catch {}
+            if (langURL.searchParams.has("lang")) {
+                langURL.searchParams.set("lang",code);
+                try { history.replaceState(history.state,"",langURL); } catch {}
+            }
+        };
+    </script>
     <script src="index.js"></script>
     <script>
         const statusText = document.querySelector("#status");
         const progress = document.querySelector("#progress");
-        const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":28129584,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+        const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":27381924,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
         const boot = document.querySelector("#boot");
         const retry = document.querySelector("#retry");
         retry.addEventListener("click", () => location.reload());
@@ -89,7 +141,7 @@
             launched = false;
             progress.hidden = true;
             retry.hidden = false;
-            statusText.textContent = "画面连接已中断，请重新加载并从最近的存档继续。";
+            statusText.textContent = bootText("lost");
         });
         window.rssMobile = null;
         const touch = navigator.maxTouchPoints > 0 && (matchMedia("(pointer: coarse)").matches ||
@@ -136,7 +188,7 @@
                 } catch {
                     if (!document.fullscreenElement) mobile.canExpand = false;
                     expand.hidden = true;
-                    document.querySelector("#hint").textContent = "请关闭竖屏锁定后手动旋转手机";
+                    document.querySelector("#hint").textContent = bootText("manual");
                 }
                 resize();
             };
@@ -147,34 +199,42 @@
         async function start() {
             try {
                 if (location.protocol === "file:") {
-                    throw new Error("请用 Play-Web.cmd 启动，或通过网站地址访问。");
+                    throw new Error(bootText("file"));
                 }
-                if (typeof Engine === "undefined") throw new Error("启动文件加载失败，请检查网络后重试。");
+                if (typeof Engine === "undefined") throw new Error(bootText("engine"));
                 const missing = Engine.getMissingFeatures({ threads: false });
                 if (missing.length) {
                     console.error(missing);
-                    throw new Error("当前浏览器无法运行游戏。请使用启用了硬件加速的 Chrome 或 Edge。");
+                    throw new Error(bootText("features"));
                 }
-                const engine = new Engine(config);
-                await engine.startGame({
+                // Give each data pack a distinct URL, but keep the virtual file and save paths stable.
+                const pack = config.executable + ".pck";
+                const release = "f52c3e41abaa73a2";
+                const packUrl = pack + "?v=" + (release.startsWith("__") ? config.fileSizes[pack] : release);
+                config.fileSizes[packUrl] = config.fileSizes[pack];
+                const engine = new Engine({
+                    ...config,
+                    args: ["--main-pack", pack, ...config.args],
                     onProgress(current, total) {
                         if (total > 0) {
                             progress.max = total;
                             progress.value = Math.min(current,total);
                             const percent = Math.floor(100 * progress.value / progress.max);
-                            statusText.textContent = percent >= 100 ? "正在进入王城……" : "加载旅途与战斗资源　" + percent + "%";
+                            statusText.textContent = percent >= 100 ? bootText("gate") : bootText("loading") + percent + "%";
                         }
                     }
                 });
+                await Promise.all([engine.init(config.executable), engine.preloadFile(packUrl, pack)]);
+                await engine.start();
                 launched = true;
-                statusText.textContent = "正在进入王城……";
+                statusText.textContent = bootText("gate");
                 finishBoot();
             } catch (error) {
                 document.querySelector("#rotate").remove();
                 console.error(error);
                 progress.hidden = true;
                 retry.hidden = false;
-                statusText.textContent = /[\u4e00-\u9fa5]/.test(error?.message || "") ? error.message : "游戏资源未能加载，请检查网络后重试。";
+                statusText.textContent = ["engine","features","file"].map(bootText).includes(error?.message) ? error.message : bootText("error");
             }
         }
 

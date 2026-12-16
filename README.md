@@ -1,15 +1,13 @@
-# Rock,Paper & Slash
+# 石头剑刀布 · Rock, Slap & Slash
 
 **[开始游戏 · Play in your browser](https://lindillu.github.io/rock-paper-and-slash/)**
 
-石头剑刀布是一款像素风肉鸽冒险游戏。在一个用猜拳决定胜负的王国里，读懂对手的破绽，组合强化和宝物，夺回时间之杖。
+在这个王国，从谁洗碗到谁戴王冠，都可以猜拳决定。和伙伴们闯进王宫，赢回时间之杖。也可以选择单日挑战，从一件宝物开始，试试不同的强化组合。
 
-Play a pixel-art roguelike where rock, paper and scissors decide the fate of a kingdom. Read your opponent, build combos and take back the Staff of Time.
+In this kingdom, rock, paper, scissors decides everything, even who wears the crown. Play the story or start a single run with a treasure of your choice.
 
-- **开始故事** — Story campaign
-- **单日挑战** — A single run of 18 battles
-- **手机横屏游玩** — Turn your phone sideways to play
+- [简体中文](https://lindillu.github.io/rock-paper-and-slash/?lang=zh) · [English](https://lindillu.github.io/rock-paper-and-slash/?lang=en) · [日本語](https://lindillu.github.io/rock-paper-and-slash/?lang=ja) · [한국어](https://lindillu.github.io/rock-paper-and-slash/?lang=ko)
+- 手机请横屏游玩。剧情进度在完成序章后开始保存，存档保留在当前浏览器中。
+- On mobile, turn your device sideways. Story progress is saved in this browser after the prologue.
 
-The game is in Chinese. Progress is saved locally in your browser.
-
-[Credits](CREDITS.txt) · [Godot](GODOT-LICENSE.txt) · [Font license](FONT-OFL.txt)
+[Credits](CREDITS.txt) · [Godot](GODOT-LICENSE.txt) · [Fonts](FONT-OFL.txt) · [RichTextLabel2](RICHTEXT2-LICENSE.txt) · [PVFX Foundry](FOUNDRY-LICENSE.txt) · [Notices](FOUNDRY-NOTICES.txt)

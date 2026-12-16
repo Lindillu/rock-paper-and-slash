@@ -1,2 +1,9 @@
+Rock, Slap & Slash
+
 Tiny Swords assets by Pixel Frog
 https://pixelfrog-assets.itch.io/tiny-swords
+
+Godot Engine 4.8 - GODOT-LICENSE.txt
+Noto Sans SC, JP and KR (subset fonts) - FONT-OFL.txt
+RichTextLabel2 by chairfull - RICHTEXT2-LICENSE.txt
+PVFX Foundry sprites by Pixel VFX Studio - FOUNDRY-LICENSE.txt and FOUNDRY-NOTICES.txt
