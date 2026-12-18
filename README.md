@@ -35,4 +35,4 @@ Lindillu · [donglingguo3@gmail.com](mailto:donglingguo3@gmail.com)
 Generative AI was used for code, art, animation, music, sound effects, writing and localization during development. There is no runtime AI generation. The showcase uses preset in-engine encounters.
 
 
-[Credits](CREDITS.txt) · [Godot](GODOT-LICENSE.txt) · [Fonts](FONT-OFL.txt) · [RichTextLabel2](RICHTEXT2-LICENSE.txt) · [PVFX Foundry](FOUNDRY-LICENSE.txt) · [Notices](FOUNDRY-NOTICES.txt)
+[版权与 AI 使用限制 · Copyright and AI restrictions](COPYRIGHT.md) · [Credits](CREDITS.txt) · [Godot](GODOT-LICENSE.txt) · [Fonts](FONT-OFL.txt) · [RichTextLabel2](RICHTEXT2-LICENSE.txt) · [PVFX Foundry](FOUNDRY-LICENSE.txt) · [Notices](FOUNDRY-NOTICES.txt)
